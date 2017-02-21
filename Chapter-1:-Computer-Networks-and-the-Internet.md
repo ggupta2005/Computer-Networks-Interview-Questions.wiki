@@ -32,11 +32,16 @@ The most important of the network delays seen by the packets are the nodal **pro
 ### What is the total delay suffered by node in a router?
 If we let **dproc, dqueue, dtrans, and dprop** denote the processing, queuing, transmission, and propagation delays respectively, then the total nodal delay is given by
 					
-**dnodal = dproc + dqueue + dtrans + dprop **
+dnodal = dproc + dqueue + dtrans + dprop
 
 ### Describe the difference between the transmission delay and propagation delay.
 The transmission delay is the amount of time required for the router to push out the packet; it is a function of the packet’s length and the transmission rate of the link, but has nothing to do with the distance between the two routers. The propagation delay, on the other hand, is the time it takes a bit to propagate from one router to the next; it is a function of the distance between the two routers, but has nothing to do with the packet’s length or the transmission rate of the link. 
 
 ### How do we compute the queuing delay at a particular node?
 The queuing delay can vary from packet to packet. For example, if 10 packets arrive at an empty queue at the same time, the first packet transmitted will suffer no queuing delay, while the last packet transmitted will suffer a relatively large queuing delay (while it waits for the other nine packets to be transmitted). Therefore, when characterizing queuing delay, one typically uses statistical measures, such as average queuing delay, variance of queuing delay, and the probability that the queuing delay exceeds some specified value. 
+
+### What is traffic intensity and how how does it impact the queueing delay in networks?
+Let a denote the average rate at which packets arrive at the queue (a is in units of packets/sec). Recall that R is the transmission rate; that is, it is the rate (in bits/sec) at which bits are pushed out of the queue. Also suppose, for simplicity, that all packets consist of L bits. Then the average rate at which bits arrive at the queue is La bits/sec. **The ratio La/R, called the traffic intensity, often plays an important role in estimating the extent of the queuing delay**.  The different cases are:-
+* **La/R >= 1**. Then the average rate at which bits arrive at the queue exceeds the rate at which the bits can be transmitted from the queue. In this unfortunate situation, the queue will tend to increase without bound and the queuing delay will approach infinity 
+* **La/R < 1**. If packets arrive periodically—that is, one packet arrives every L/R seconds—then every packet will arrive at an empty queue and there will be no queuing delay. On the other hand, if packets arrive in bursts but periodically, there can be a significant average queuing delay. For example, suppose N packets arrive simultaneously every (L/R)N seconds. Then the first packet transmitted has no queuing delay; the second packet transmitted has a queuing delay of L/R seconds; and more generally, the nth packet transmitted has a queuing delay of (n - 1)L/R seconds. 
 
