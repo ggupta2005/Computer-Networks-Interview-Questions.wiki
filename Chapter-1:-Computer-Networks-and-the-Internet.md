@@ -29,6 +29,10 @@ The most important of the network delays seen by the packets are the nodal **pro
 * Transmission Delay. This is the amount of time required to push (that is, transmit) all of the packet’s bits into the link. Assuming that packets are transmitted in a first-come-first-served manner, as is common in packet-switched networks, our packet can be transmitted only after all the packets that have arrived before it have been transmitted. If the length of the packet is L-bits and R is the transmission “rate is bit per second”, then the transmission delay is “L/R seconds”.
 * Propagation Delay. Once a bit is pushed into the link, it needs to propagate to router B. The time required to propagate from the beginning of the link to router B is the propagation delay. The bit propagates at the propagation speed of the link. That is, the propagation delay is d/s, where d is the physical distance between router A and router B and s is the propagation speed of the link. 
 
+### What is the total delay suffered by node in a router?
+If we let **dproc, dqueue, dtrans, and dprop** denote the processing, queuing, transmission, and propagation delays respectively, then the total nodal delay is given by
+					
+**dnodal = dproc + dqueue + dtrans + dprop **
 
 ### Describe the difference between the transmission delay and propagation delay.
 The transmission delay is the amount of time required for the router to push out the packet; it is a function of the packet’s length and the transmission rate of the link, but has nothing to do with the distance between the two routers. The propagation delay, on the other hand, is the time it takes a bit to propagate from one router to the next; it is a function of the distance between the two routers, but has nothing to do with the packet’s length or the transmission rate of the link. 
